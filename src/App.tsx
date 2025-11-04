@@ -1,13 +1,14 @@
-import React from 'react'
+import { useState } from 'react'
 
 const App = () => {
-  const clickHandler = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-    console.log(e)
-  }
+  const [count, setCount] = useState(0)
 
   return (
     <>
-      <button onClick={clickHandler}>클릭하세요</button>
+      <h2>숫자 카운트</h2>
+      <p>현재 숫자 ({count})</p>
+      <button onClick={() => setCount(count + 1)}>하나 늘려</button>
+      <button onClick={() => setCount(count - 1)}>하나 줄여</button>
     </>
   )
 }
