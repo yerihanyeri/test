@@ -2,23 +2,23 @@
 
 // ESLint의 새로운 Flat Config 방식으로 설정을 정의하는 파일입니다.
 
-import globals from "globals"; // 전역 변수 (브라우저, Node.js 등) 설정을 위한 패키지
+import globals from 'globals' // 전역 변수 (브라우저, Node.js 등) 설정을 위한 패키지
 
-import pluginJs from "@eslint/js"; // ESLint 자체의 기본 규칙들을 포함합니다.
+import pluginJs from '@eslint/js' // ESLint 자체의 기본 규칙들을 포함합니다.
 
-import pluginReactConfig from "eslint-plugin-react/configs/recommended.js"; // React 권장 규칙
+import pluginReactConfig from 'eslint-plugin-react/configs/recommended.js' // React 권장 규칙
 
-import pluginReactHooks from "eslint-plugin-react-hooks"; // React Hooks 규칙
+import pluginReactHooks from 'eslint-plugin-react-hooks' // React Hooks 규칙
 
-import pluginTypeScript from "@typescript-eslint/eslint-plugin"; // TypeScript 관련 ESLint 규칙
+import pluginTypeScript from '@typescript-eslint/eslint-plugin' // TypeScript 관련 ESLint 규칙
 
-import parserTypeScript from "@typescript-eslint/parser"; // TypeScript 코드를 분석하는 파서
+import parserTypeScript from '@typescript-eslint/parser' // TypeScript 코드를 분석하는 파서
 
-import pluginJsxA11y from "eslint-plugin-jsx-a11y"; // 웹 접근성(a11y) 규칙
+import pluginJsxA11y from 'eslint-plugin-jsx-a11y' // 웹 접근성(a11y) 규칙
 
-import prettierPlugin from "eslint-plugin-prettier"; // Prettier 규칙을 ESLint에 통합하는 플러그인
+import prettierPlugin from 'eslint-plugin-prettier' // Prettier 규칙을 ESLint에 통합하는 플러그인
 
-import prettierConfig from "eslint-config-prettier"; // Prettier와 충돌하는 ESLint 규칙 비활성화 설정
+import prettierConfig from 'eslint-config-prettier' // Prettier와 충돌하는 ESLint 규칙 비활성화 설정
 
 export default [
   // 💡 [해결책 적용!] React + TypeScript 프로젝트 소스 파일(`src` 폴더)들을 위한 설정 블록
@@ -26,13 +26,13 @@ export default [
   // 이 설정은 `eslint.config.js` 파일 자체를 제외하고 모든 `.ts`, `.tsx`, `.js`, `.jsx` 파일에 적용됩니다.
 
   {
-    files: ["**/*.{ts,tsx,js,jsx}"], // 이 설정이 적용될 파일 범위 (주로 src 폴더 내)
+    files: ['**/*.{ts,tsx,js,jsx}'], // 이 설정이 적용될 파일 범위 (주로 src 폴더 내)
 
     // ✨✨✨ 중요! `eslint.config.js` 파일을 이 설정 블록에서 명확히 제외합니다. ✨✨✨
 
     // 이렇게 해야 eslint.config.js 파일이 TypeScript 파서의 영향을 받지 않습니다.
 
-    ignores: ["eslint.config.js"],
+    ignores: ['eslint.config.js', vitest.config.ts],
 
     // TypeScript 관련 언어 설정
 
@@ -44,15 +44,15 @@ export default [
 
         // `tsconfig.app.json`이 우리의 `src` 폴더를 `include`하고 있기 때문입니다.
 
-        project: ["./tsconfig.app.json"],
+        project: ['./tsconfig.app.json'],
 
         ecmaFeatures: {
           jsx: true, // JSX 문법을 허용합니다. (React 코드에서 필요)
         },
 
-        ecmaVersion: "latest", // 최신 ECMAScript 문법을 사용합니다.
+        ecmaVersion: 'latest', // 최신 ECMAScript 문법을 사용합니다.
 
-        sourceType: "module", // ES 모듈(`import/export`)을 사용합니다.
+        sourceType: 'module', // ES 모듈(`import/export`)을 사용합니다.
       },
 
       // 브라우저(`window`, `document`) 및 Node.js(`process`, `require`) 환경의 전역 변수들을 인식하게 합니다.
@@ -69,11 +69,11 @@ export default [
     plugins: {
       react: pluginReactConfig.plugins.react, // React 관련 규칙
 
-      "react-hooks": pluginReactHooks, // React Hooks 관련 규칙
+      'react-hooks': pluginReactHooks, // React Hooks 관련 규칙
 
-      "@typescript-eslint": pluginTypeScript, // TypeScript 관련 규칙
+      '@typescript-eslint': pluginTypeScript, // TypeScript 관련 규칙
 
-      "jsx-a11y": pluginJsxA11y, // 웹 접근성 관련 규칙
+      'jsx-a11y': pluginJsxA11y, // 웹 접근성 관련 규칙
 
       prettier: prettierPlugin, // Prettier 통합 플러그인
     },
@@ -82,7 +82,7 @@ export default [
 
     settings: {
       react: {
-        version: "detect",
+        version: 'detect',
       },
     },
 
@@ -103,7 +103,7 @@ export default [
 
       // `@typescript-eslint/eslint-plugin`에서 ESLint 기본 규칙과 충돌하지 않는 TypeScript 규칙들을 가져옵니다.
 
-      ...pluginTypeScript.configs["eslint-recommended"].rules,
+      ...pluginTypeScript.configs['eslint-recommended'].rules,
 
       // `@typescript-eslint/eslint-plugin`의 권장 TypeScript 규칙들을 가져옵니다.
 
@@ -131,47 +131,47 @@ export default [
 
       // Windows 운영체제에서는 다음과 같이 설정합니다.
 
-      "prettier/prettier": ["warn", { endOfLine: "auto" }],
+      'prettier/prettier': ['warn', { endOfLine: 'auto' }],
 
       // 💡 React 17 이상부터는 JSX 사용 시 `import React`를 명시적으로 할 필요가 없어졌으므로 이 규칙을 끕니다.
 
-      "react/react-in-jsx-scope": "off",
+      'react/react-in-jsx-scope': 'off',
 
       // 💡 TypeScript를 사용하면 타입 검사를 하므로, React의 `prop-types`를 통한 타입 검사는 필요 없습니다. 이 규칙을 끕니다.
 
-      "react/prop-types": "off",
+      'react/prop-types': 'off',
 
       // 💡 사용되지 않는 변수에 대한 경고 규칙입니다.
 
       // `'warn'`으로 설정하고, 밑줄(`_`)로 시작하는 변수는 사용되지 않아도 경고를 띄우지 않도록 설정합니다.
 
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
 
-        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
 
       // 💡 'any' 타입 사용에 대한 경고를 끕니다. (프로젝트 스타일에 따라 'warn' 또는 'error'로 변경 가능합니다.)
 
-      "@typescript-eslint/no-explicit-any": "off",
+      '@typescript-eslint/no-explicit-any': 'off',
 
       // 💡 Prettier가 이미 스타일 관련 규칙(세미콜론, 따옴표, 들여쓰기, 줄바꿈)을 처리하므로,
 
       // ESLint의 이 규칙들은 `off`로 꺼서 Prettier와의 충돌을 완전히 방지합니다.
 
-      semi: "off", // 세미콜론 관련 규칙
+      semi: 'off', // 세미콜론 관련 규칙
 
-      quotes: "off", // 따옴표 관련 규칙
+      quotes: 'off', // 따옴표 관련 규칙
 
-      indent: "off", // 들여쓰기 관련 규칙
+      indent: 'off', // 들여쓰기 관련 규칙
 
-      "linebreak-style": "off", // 줄바꿈 스타일 관련 규칙
+      'linebreak-style': 'off', // 줄바꿈 스타일 관련 규칙
 
       // 💡 TypeScript Path Alias (예: `@/components`) 사용 시 ESLint가 경로를 찾지 못해 발생할 수 있는
 
       // `import/no-unresolved` 오류를 방지하기 위해 이 규칙을 끕니다.
 
-      "import/no-unresolved": "off",
+      'import/no-unresolved': 'off',
     },
   },
 
@@ -180,7 +180,7 @@ export default [
   // 이 블록은 Node.js 환경에서 실행되는 `.js` 파일이므로 TypeScript 파서의 영향을 받지 않도록 분리합니다.
 
   {
-    files: ["eslint.config.js"], // 이 설정은 오직 `eslint.config.js` 파일에만 적용됩니다.
+    files: ['eslint.config.js'], // 이 설정은 오직 `eslint.config.js` 파일에만 적용됩니다.
 
     languageOptions: {
       // `parser: null`로 설정하면 ESLint의 기본 JavaScript 파서가 사용됩니다.
@@ -190,9 +190,9 @@ export default [
       parser: null,
 
       parserOptions: {
-        ecmaVersion: "latest",
+        ecmaVersion: 'latest',
 
-        sourceType: "module",
+        sourceType: 'module',
       },
 
       // 이 파일은 Node.js 환경에서 실행되므로, `globals.node`만 포함합니다.
@@ -213,7 +213,7 @@ export default [
 
       // Windows 운영체제에서는 다음과 같이 설정합니다.
 
-      "prettier/prettier": ["warn", { endOfLine: "auto" }],
+      'prettier/prettier': ['warn', { endOfLine: 'auto' }],
     },
   },
-];
+]
